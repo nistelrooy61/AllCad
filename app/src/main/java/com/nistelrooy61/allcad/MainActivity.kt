@@ -36,3 +36,34 @@ class MainActivity : ComponentActivity() {
                             .padding(padding)
                             .padding(16.dp)
                             .fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text(
+                            text = "Dilim Seçimi (TUREF)",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TurefZone.entries.forEach { zone ->
+                                FilterChip(
+                                    selected = selectedZone == zone,
+                                    onClick = { selectedZone = zone },
+                                    label = { Text(zone.name) }
+                                )
+                            }
+                        }
+
+                        HorizontalDivider()
+
+                        Text(
+                            text = "Test Koordinatı (Akçaabat)",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text("WGS84: 41.0205, 39.5702")
+                        Text("ITRF96 Sonuç: $sampleItrf")
+                    }
+                }
+            }
+        }
+    }
+}
