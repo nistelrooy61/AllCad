@@ -36,24 +36,3 @@ class MainActivity : ComponentActivity() {
                             .padding(padding)
                             .padding(16.dp)
                             .fillMaxSize(),
-Kodu dikkatli kullanın.
-verticalArrangement = Arrangement.spacedBy(12.dp)
-) {
-Text("Aktif Dilim: ${selectedZone.label}", style = MaterialTheme.typography.titleMedium)
-Text("Örnek Y (Sağa): ${"%.3f".format(sampleItrf.first)} m")
-Text("Örnek X (Yukarı): ${"%.3f".format(sampleItrf.second)} m")
-Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-listOf(TurefZone.TM30, TurefZone.TM36, TurefZone.TM39, TurefZone.TM42).forEach { zone ->
-FilterChip(
-selected = selectedZone == zone,
-onClick = { selectedZone = zone },
-label = { Text("DOM ${zone.dom}") }
-)
-}
-}
-}
-}
-}
-}
-}
-}
